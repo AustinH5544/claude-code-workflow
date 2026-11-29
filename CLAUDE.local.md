@@ -21,6 +21,7 @@ This is a production codebase that real users depend on. I review every change w
 
 - Don't change anything outside the agreed scope without asking first.
 - Never use `--no-verify`, force-push, run `git reset --hard`, delete branches, drop or reset databases, edit migrations that have already shipped, or touch production or shared environments, unless I ask for that specific action.
+- Never delete, edit or truncate audit log records, and never remove or bypass code that writes them. Audit logs are append-only. If a change seems to need that, stop and ask.
 - No new dependencies, upgrades or config changes without my approval.
 - Never commit secrets, .env files or real user data, and never echo them in output.
 - Never skip, disable or weaken a test, lint rule, type check or git hook to get a passing run.
